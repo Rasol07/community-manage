@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 export const ErrorCode = z.enum([
+  'BAD_REQUEST',
   'UNAUTHENTICATED',
   'TOKEN_EXPIRED',
   'REFRESH_INVALID',

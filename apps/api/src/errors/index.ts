@@ -24,6 +24,13 @@ type UnauthorizedCode = Extract<
   'UNAUTHENTICATED' | 'TOKEN_EXPIRED' | 'REFRESH_INVALID' | 'NOT_GUILD_MEMBER'
 >;
 
+// 요청 자체가 잘못됨 (깨진 JSON, 너무 큰 body 등). 항상 400.
+export class BadRequestError extends AppError {
+  constructor(message = '요청 형식이 올바르지 않습니다.') {
+    super(400, 'BAD_REQUEST', message);
+  }
+}
+
 export class UnauthorizedError extends AppError {
   constructor(
     code: UnauthorizedCode = 'UNAUTHENTICATED',
