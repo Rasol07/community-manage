@@ -4,7 +4,6 @@ import {
   createContainer as createAwilixContainer,
   InjectionMode,
   Lifetime,
-  type AwilixContainer,
   type Resolver,
 } from 'awilix';
 import { Controller } from '../common/controller';
@@ -27,9 +26,7 @@ export interface Cradle {
   controller: Controller;
 }
 
-export type Container = AwilixContainer<Cradle>;
-
-export const createContainer = (): Container => {
+export const createContainer = () => {
   const container = createAwilixContainer<Cradle>({
     injectionMode: InjectionMode.PROXY,
     strict: true,
@@ -59,5 +56,5 @@ export const createContainer = (): Container => {
     controller: asClass(Controller, { lifetime: Lifetime.SINGLETON }),
   } satisfies { [K in keyof Cradle]: Resolver<Cradle[K]> });
 
-  return container;
+  return container.cradle;
 };

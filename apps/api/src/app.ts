@@ -8,6 +8,7 @@ import {
 } from './middlewares/error-handler.middleware';
 import { requestLogger } from './middlewares/request-logger.middleware';
 import { verifyOrigin } from './middlewares/verify-origin.middleware';
+import { logger } from './lib/logger';
 
 export class App {
   readonly app: Express;
@@ -35,5 +36,19 @@ export class App {
   #errorHandling() {
     this.app.use(notFoundHandler);
     this.app.use(errorHandler);
+  }
+
+  listen(port: number) {
+    return new Promise<void>((resolve, reject) => {
+      this.app.listen(port, (error) => {
+        if (error) {
+          reject(error);
+          return;
+        }
+
+        logger.info({ port }, '서버 시작');
+        resolve();
+      });
+    });
   }
 }
