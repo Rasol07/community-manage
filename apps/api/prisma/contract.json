@@ -126,12 +126,8 @@
                 "cardinality": "N:1",
                 "nullable": false,
                 "on": {
-                  "localFields": [
-                    "userId"
-                  ],
-                  "targetFields": [
-                    "id"
-                  ]
+                  "localFields": ["userId"],
+                  "targetFields": ["id"]
                 },
                 "to": {
                   "model": "User",
@@ -269,12 +265,8 @@
               "roleChangeLogs": {
                 "cardinality": "1:N",
                 "on": {
-                  "localFields": [
-                    "id"
-                  ],
-                  "targetFields": [
-                    "userId"
-                  ]
+                  "localFields": ["id"],
+                  "targetFields": ["userId"]
                 },
                 "to": {
                   "model": "RoleChangeLog",
@@ -419,16 +411,12 @@
                   },
                   "onDelete": "cascade",
                   "source": {
-                    "columns": [
-                      "userId"
-                    ],
+                    "columns": ["userId"],
                     "namespaceId": "public",
                     "tableName": "RoleChangeLog"
                   },
                   "target": {
-                    "columns": [
-                      "id"
-                    ],
+                    "columns": ["id"],
                     "namespaceId": "public",
                     "tableName": "User"
                   }
@@ -436,35 +424,26 @@
               ],
               "indexes": [
                 {
-                  "columns": [
-                    "createdAt"
-                  ],
+                  "columns": ["createdAt"],
                   "name": "RoleChangeLog_createdAt_idx_9575dbd7",
                   "prefix": "RoleChangeLog_createdAt_idx",
                   "unique": false
                 },
                 {
-                  "columns": [
-                    "userId",
-                    "createdAt"
-                  ],
+                  "columns": ["userId", "createdAt"],
                   "name": "RoleChangeLog_userId_createdAt_idx_f726f04a",
                   "prefix": "RoleChangeLog_userId_createdAt_idx",
                   "unique": false
                 },
                 {
-                  "columns": [
-                    "userId"
-                  ],
+                  "columns": ["userId"],
                   "name": "RoleChangeLog_userId_idx_a489d58a",
                   "prefix": "RoleChangeLog_userId_idx",
                   "unique": false
                 }
               ],
               "primaryKey": {
-                "columns": [
-                  "id"
-                ]
+                "columns": ["id"]
               },
               "uniques": []
             },
@@ -569,32 +548,24 @@
               "foreignKeys": [],
               "indexes": [
                 {
-                  "columns": [
-                    "createdAt"
-                  ],
+                  "columns": ["createdAt"],
                   "name": "User_createdAt_idx_9575dbd7",
                   "prefix": "User_createdAt_idx",
                   "unique": false
                 },
                 {
-                  "columns": [
-                    "displayName"
-                  ],
+                  "columns": ["displayName"],
                   "name": "User_displayName_idx_6daae81f",
                   "prefix": "User_displayName_idx",
                   "unique": false
                 }
               ],
               "primaryKey": {
-                "columns": [
-                  "id"
-                ]
+                "columns": ["id"]
               },
               "uniques": [
                 {
-                  "columns": [
-                    "discordId"
-                  ]
+                  "columns": ["discordId"]
                 }
               ]
             }
@@ -602,18 +573,11 @@
           "valueSet": {
             "Role": {
               "kind": "valueSet",
-              "values": [
-                "ADMIN",
-                "MEMBER"
-              ]
+              "values": ["ADMIN", "MEMBER"]
             },
             "RoleChangeReason": {
               "kind": "valueSet",
-              "values": [
-                "INITIAL",
-                "LOGIN",
-                "REFRESH"
-              ]
+              "values": ["INITIAL", "LOGIN", "REFRESH"]
             }
           }
         },

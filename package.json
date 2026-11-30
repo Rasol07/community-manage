@@ -9,7 +9,7 @@
     "dev:api": "pnpm --filter @community/api dev",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
-    "lint": "eslint .",
+    "lint": "oxlint --type-aware .",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
@@ -25,11 +25,9 @@
   },
   "packageManager": "pnpm@12.21.0",
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "eslint": "^10.15.0",
-    "eslint-config-prettier": "^10.1.8",
+    "oxlint": "^1.95.0",
+    "oxlint-tsgolint": "^7.0.2008",
     "prettier": "^3.10.1",
-    "typescript": "~6.0.3",
-    "typescript-eslint": "^8.72.2"
+    "typescript": "~7.0.2"
   }
 }
