@@ -2,8 +2,6 @@ import { ErrorResponse } from '@community/shared';
 import { API_PATHS, DEFAULT_ERROR_MESSAGE } from '@/constants/api';
 import { ApiError, AuthExpiredError } from './error';
 
-// ① 실패 응답 → ApiError
-// 던지지 않고 돌려준다. 던질지 refresh부터 해 볼지는 request()가 정한다.
 async function toApiError(res: Response) {
   // api가 꺼졌거나 프록시가 HTML 에러 페이지를 주면 JSON이 아닐 수 있다
   const body: unknown = await res.json().catch(() => null);
