@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@community/shared": "workspace:*",
     "@tanstack/react-query": "^5.108.0",
     "@tanstack/react-query-devtools": "^5.108.4",
     "class-variance-authority": "^0.7.1",
